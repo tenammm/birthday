@@ -505,106 +505,189 @@
       /* ---------- SCENE 3: video ("tap the star" → glowing screen) ---------- */
       /* ✨ SMOOTHNESS NOTE: only "transform" and "opacity" are animated (the GPU handles those → buttery smooth).
    The star and the video screen sit on top of each other in the same spot (.stage) and cross-fade, so nothing "jumps". */
+      /* 🎬 cinematic "documentary" look — only transform/opacity animate, no blur, no filters */
+      #s3 .tag {
+        font-family: Georgia, "Times New Roman", serif;
+        letter-spacing: 0.42em;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        color: rgba(255, 217, 138, 0.85);
+      }
+      #s3 .vh {
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 400;
+        font-size: clamp(1.7rem, 7vw, 2.5rem);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #fff4dc;
+        text-shadow: none;
+        margin: 8px 0 4px;
+        line-height: 1.15;
+      }
+      #s3 .vh em {
+        display: block;
+        font-style: italic;
+        text-transform: none;
+        letter-spacing: 0.04em;
+        font-size: 0.55em;
+        color: var(--gold);
+        margin-top: 4px;
+      }
       #vsub {
+        font-family: Georgia, "Times New Roman", serif;
+        font-style: italic;
+        font-size: 0.95rem;
+        opacity: 0.8;
         transition: opacity 0.5s;
       }
       .stage {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         place-items: center;
-        margin-top: 18px;
+        margin-top: 14px;
         width: 100%;
       }
       .stage > * {
         grid-area: 1/1;
       }
+      /* the poster (tap to play) */
       .starbtn {
         position: relative;
-        isolation: isolate;
-        width: 130px;
-        height: 130px;
-        border-radius: 50%;
-        border: none;
+        width: min(460px, 92vw);
+        aspect-ratio: 16/9;
+        border: 1px solid rgba(255, 217, 138, 0.45);
+        border-radius: 6px;
         cursor: pointer;
-        font-size: 3.2rem;
-        color: #5a2a00;
-        background: radial-gradient(
-          circle at 35% 30%,
-          #fffbe0,
-          #ffd98a 55%,
-          #ffae5c
-        );
-        box-shadow: 0 0 30px 6px rgba(255, 217, 138, 0.45);
+        overflow: hidden;
+        color: #fff4dc;
+        font-family: Georgia, "Times New Roman", serif;
+        background:
+          radial-gradient(
+            ellipse at 50% 55%,
+            rgba(255, 190, 120, 0.22),
+            transparent 62%
+          ),
+          linear-gradient(160deg, #2a1d5e, #120a2e 70%);
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
         transition:
-          transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
           opacity 0.6s ease;
-        will-change: transform, opacity;
       }
-      .starbtn::before {
+      .starbtn .pt {
+        position: absolute;
+        left: 14px;
+        top: 12px;
+        font-size: 0.6rem;
+        letter-spacing: 0.4em;
+        color: rgba(255, 217, 138, 0.9);
+      }
+      .starbtn .pn {
+        position: absolute;
+        left: 14px;
+        bottom: 12px;
+        text-align: left;
+        font-size: 0.95rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .starbtn .pn small {
+        display: block;
+        margin-top: 3px;
+        font-size: 0.62rem;
+        letter-spacing: 0.3em;
+        opacity: 0.65;
+      }
+      .starbtn .ring {
+        position: absolute;
+        left: 50%;
+        top: 46%;
+        width: 66px;
+        height: 66px;
+        margin: -33px 0 0 -33px;
+        border-radius: 50%;
+        border: 1.5px solid #ffd98a;
+        display: grid;
+        place-items: center;
+        font-size: 1.5rem;
+        padding-left: 4px;
+        color: #ffd98a;
+        background: rgba(0, 0, 0, 0.25);
+      }
+      .starbtn .ring::after {
         content: "";
         position: absolute;
-        inset: -34px;
+        inset: -9px;
         border-radius: 50%;
-        z-index: -1;
-        background: radial-gradient(
-          circle,
-          rgba(255, 217, 138, 0.6),
-          transparent 65%
-        );
-        animation: beat 1.8s ease-in-out infinite;
-      } /* pulsing glow (cheap: only scale + opacity) */
-      @keyframes beat {
-        50% {
-          transform: scale(1.25);
-          opacity: 0.55;
+        border: 1px solid rgba(255, 217, 138, 0.55);
+        animation: ringp 2.4s ease-out infinite;
+      }
+      @keyframes ringp {
+        from {
+          transform: scale(0.85);
+          opacity: 0.9;
+        }
+        to {
+          transform: scale(1.35);
+          opacity: 0;
         }
       }
       .starbtn.gone {
-        transform: scale(1.7);
+        transform: scale(1.03);
         opacity: 0;
         pointer-events: none;
       }
-      .starbtn.gone::before {
+      .starbtn.gone .ring::after {
         animation: none;
       }
+      /* the screen */
       .screen {
+        position: relative;
         width: min(460px, 92vw);
-        padding: 10px;
-        border-radius: 26px;
-        background: rgba(255, 255, 255, 0.08);
-        border: 1.5px solid rgba(255, 217, 138, 0.6);
-        box-shadow:
-          0 0 50px rgba(255, 217, 138, 0.3),
-          inset 0 0 30px rgba(255, 217, 138, 0.08);
+        padding: 0;
+        border-radius: 6px;
+        background: #000;
+        border: 1px solid rgba(255, 217, 138, 0.4);
+        box-shadow: 0 16px 44px rgba(0, 0, 0, 0.6);
+        overflow: hidden;
         opacity: 0;
         visibility: hidden;
-        transform: translateY(34px) scale(0.8);
-        will-change: transform, opacity;
+        transform: scale(0.97);
         transition:
-          opacity 0.9s ease,
-          transform 1s cubic-bezier(0.22, 1, 0.36, 1),
-          visibility 0s 1s;
+          opacity 1s ease,
+          transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0s 1.2s;
       }
       .screen.show {
         opacity: 1;
         visibility: visible;
         transform: none;
-        transition-delay: 0.2s, 0.2s, 0s;
-      } /* zooms in smoothly while the star fades out */
+        transition-delay: 0.25s, 0.25s, 0s;
+      }
       .screen video {
         width: 100%;
         max-height: 58vh;
-        border-radius: 18px;
         display: block;
-        background: #150a30;
+        background: #000;
       }
       .screen .yt {
         width: 100%;
         aspect-ratio: 16/9;
         max-height: 58vh;
-        border-radius: 18px;
         overflow: hidden;
-        background: #150a30;
+        background: #000;
+      }
+      .screen .yt::after {
+        /* soft cinematic vignette (a plain gradient — cheap) */
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse at center,
+          transparent 62%,
+          rgba(0, 0, 0, 0.45)
+        );
       }
       .screen .yt iframe {
         display: block;
@@ -619,22 +702,41 @@
         justify-content: center;
         flex-direction: column;
         gap: 8px;
-        border-radius: 18px;
         background: linear-gradient(135deg, #3a2a7a, #7a3a8a);
-      } /* shown only if the video file isn't found */
+      }
       .screen .ph b {
         font-size: 3rem;
       }
+      /* credits line under the film */
       .vtitle {
-        margin-top: 14px;
-        font-family: "Dancing Script", cursive;
-        font-size: 1.7rem;
-        color: var(--gold);
+        margin-top: 16px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-style: italic;
+        font-size: 0.9rem;
+        letter-spacing: 0.08em;
+        color: rgba(255, 244, 220, 0.85);
         opacity: 0;
-        transition: opacity 0.9s 0.7s;
+        transition: opacity 1s 0.9s;
+      }
+      .vtitle::before {
+        content: "";
+        display: block;
+        width: 70px;
+        height: 1px;
+        margin: 0 auto 10px;
+        background: var(--gold);
+        transform: scaleX(0);
+        transition: transform 1.4s 1.1s cubic-bezier(0.22, 1, 0.36, 1);
       }
       .vtitle.on {
         opacity: 1;
+      }
+      .vtitle.on::before {
+        transform: scaleX(1);
+      }
+      #s3 .screen,
+      #s3 .starbtn {
+        animation: none;
       }
 
       /* ---------- SCENE 3b: the LETTER (envelope opens → paper rises → text types itself) ---------- */
@@ -1583,10 +1685,10 @@
       }
       #letterFx .blob {
         position: absolute;
-        width: 70vmax;
-        height: 70vmax;
+        width: 56vmax;
+        height: 56vmax;
         border-radius: 50%;
-        filter: blur(40px);
+
         will-change: transform;
         animation: drift 14s ease-in-out infinite alternate;
       }
@@ -1783,7 +1885,6 @@
         color: var(--gold);
         border: 1.5px solid rgba(255, 217, 138, 0.6);
         background: rgba(255, 217, 138, 0.1);
-        backdrop-filter: blur(4px);
       }
       .musicbtn.on {
         display: block;
@@ -1804,10 +1905,10 @@
       }
       #introFx .blob {
         position: absolute;
-        width: 75vmax;
-        height: 75vmax;
+        width: 60vmax;
+        height: 60vmax;
         border-radius: 50%;
-        filter: blur(46px);
+
         will-change: transform;
         animation: drift 16s ease-in-out infinite alternate;
       }
@@ -2787,8 +2888,6 @@
       .ww {
         display: inline-block;
         white-space: nowrap;
-        animation: lwave 3.4s ease-in-out infinite;
-        animation-delay: calc(var(--w) * -0.22s);
       }
       .wc {
         display: inline-block;
@@ -2809,7 +2908,6 @@
         from {
           opacity: 0;
           transform: translateY(8px) scale(0.4);
-          filter: blur(3px);
         }
       }
       .dlv {
@@ -2835,7 +2933,6 @@
         stroke-width: 3;
         stroke-linecap: round;
         opacity: 0.55;
-        filter: drop-shadow(0 0 8px currentColor);
         animation: ribgo 20s linear infinite;
         will-change: transform;
       }
@@ -3096,10 +3193,10 @@
       }
       #wishFx .blob {
         position: absolute;
-        width: 70vmax;
-        height: 70vmax;
+        width: 56vmax;
+        height: 56vmax;
         border-radius: 50%;
-        filter: blur(44px);
+
         animation: drift 15s ease-in-out infinite alternate;
       }
       #wishFx .w1 {
@@ -3696,7 +3793,6 @@
         padding: 3px 9px;
         border-radius: 99px;
         background: rgba(0, 0, 0, 0.5);
-        backdrop-filter: blur(6px);
         font-size: 0.7rem;
         font-weight: 700;
         color: #fff;
@@ -3843,7 +3939,6 @@
         padding: 7px 11px;
         border-radius: 12px;
         background: rgba(0, 0, 0, 0.62);
-        backdrop-filter: blur(6px);
         color: #fff;
         font-weight: 600;
         font-size: 0.86rem;
@@ -5773,6 +5868,40 @@
           sans-serif;
       }
     </style>
+    <style id="perf">
+      /* ⚡ performance: don't animate pages she can't see */
+      .scene:not(.on) *,
+      .scene:not(.on) *::before,
+      .scene:not(.on) *::after {
+        animation-play-state: paused !important;
+      }
+      body.tabhidden *,
+      body.tabhidden *::before,
+      body.tabhidden *::after {
+        animation-play-state: paused !important;
+      }
+      @media (max-width: 700px), (pointer: coarse) {
+        .shoot:nth-child(n + 3),
+        #waves .w3,
+        #waves .w2,
+        #letterFx .rib.r2,
+        #letterFx .rib.r3,
+        #letterFx .bf:nth-of-type(n + 2) {
+          display: none !important;
+        }
+        .moon {
+          animation: none;
+        }
+        .scene {
+          transition-duration: 0.5s;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #sky i {
+          animation: none;
+        }
+      }
+    </style>
   </head>
   <body>
     <!-- Background layer: stars are added by JavaScript below -->
@@ -6148,22 +6277,32 @@
 
     <!-- ═════════ SCENE 3: Video (video comes from CONFIG.video) ═════════ -->
     <section class="scene" id="s3">
-      <div class="tag">a transmission from earth</div>
-      <h2>A message for you</h2>
+      <div class="tag">a birthday original</div>
+      <h2 class="vh">
+        Wishes for <span class="nm"></span><em>from the people who love her</em>
+      </h2>
       <p class="sub" id="vsub">
-        I recorded something. Tap the star to receive it. 🌟
+        Your friends got together to say something. Press play.
       </p>
-      <!-- The star button and the video screen share the same spot (.stage) and cross-fade -->
+      <!-- The poster and the video screen share the same spot (.stage) and cross-fade -->
       <div class="stage">
-        <button class="starbtn" id="starbtn" aria-label="play">▶</button>
+        <button class="starbtn" id="starbtn" aria-label="play">
+          <span class="pt">★ ORIGINAL</span>
+          <span class="ring">▶</span>
+          <span class="pn"
+            >Happy Birthday<small>a film by your friends</small></span
+          >
+        </button>
         <div class="screen" id="screen">
-          <!-- The video's file name is set in CONFIG.video (JavaScript below) -->
-          <div class="yt" id="vid"><div id="ytp"></div></div>
+          <!-- The video link is set in CONFIG.video (JavaScript below) -->
+          <div class="yt" id="vid">
+            <div id="ytp"></div>
+            <div class="vshield" id="vshield"></div>
+          </div>
           <div class="ph" id="vph"><b>🎞️</b>Your video goes here!</div>
-          <!-- shown only if the video file is missing -->
         </div>
       </div>
-      <div class="vtitle" id="vtitle">press play, birthday star ✨</div>
+      <div class="vtitle" id="vtitle">made with love, just for you</div>
       <button class="btn hide" data-next>Next</button>
     </section>
 
@@ -6357,7 +6496,7 @@
         //   • You can also use a full web link, e.g. "https://example.com/video.mp4".
         //   • If the file isn't found, a "Your video goes here!" box shows instead.
         // 🔧 NOW PLAYS FROM YOUTUBE: paste the YouTube link (or just the 11-letter video id) here
-        video: "https://youtu.be/wEH70gJt7p0",
+        video: "https://youtu.be/8oEtyEwF0-E?si=qrBfYqD4h9CnMO5G",
 
         /* ── 3b. THE LETTER ───────────────────────────────────────── */
         // ✉️ LETTER TEXT GOES HERE. It's typed out letter-by-letter in a handwriting font.
@@ -6365,7 +6504,7 @@
         //   • {name} is automatically replaced with herName above.
         //   • Short-to-medium length (100–200 words) feels best. Long letters take a while to type!
         letter:
-          "Dear {name},\n\nHappy Birthday, my love! ❤️\n\nI hope this year brings you everything your heart has been wishing for. I hope you get to chase your dreams, feel proud of yourself, laugh until your cheeks hurt, and find happiness even in the smallest moments. Most of all, I hope *every tear you cry this year is a happy one* and that life unfolds in the way you want it to.\n\nI hope you always know how *special and loved you are*. You deserve all the patience, kindness and happiness this world can offer. I hope you never feel you have to change who you are to be worthy of any of it.\n\nBefore you came into my life, I was just an ordinary guy trying to figure things out. Somehow, you brought so much life into my ordinary days. I don't really believe in God, but I find myself thanking Him for letting me meet you. Maybe I've started believing a little because *you are someone I once wished for*.\n\nI want to be there for your highs and your lows, to celebrate your wins and hold your hand when things get difficult. I hope that one day you see a home and a family in me, just as I see that possibility in you.\n\nAnd even if I fell asleep inside a dream, *I'd still dream of spending my whole life with you*.\n\nHappy Birthday, Aastha. I hope the year ahead is as beautiful as you deserve it to be. I love you. ❤️", // 🔧 EDIT: Aastha's birthday letter
+          "Dear {name},\n\nHappy Birthday, my love! ❤️\n\nI hope this year gives you everything your heart has been wishing for. May you laugh until your cheeks hurt, feel proud of yourself, and I hope *every tear you cry this year is a happy one*.\n\nI hope you always know how *special and loved you are*. You never have to change who you are to deserve it.\n\nBefore you, I was just an ordinary guy figuring things out. You brought so much life into my ordinary days. I don't really believe in God, but I find myself thanking Him for letting me meet you. *You are someone I once wished for*.\n\nI want to be there for your highs and your lows, and I hope one day you see a home in me, just as I see one in you.\n\nAnd even if I fell asleep inside a dream, *I'd still dream of spending my whole life with you*.\n\nHappy Birthday, Aastha. I love you. ❤️", // 🔧 EDIT: Aastha's birthday letter
         letterTitle: "You've got mail", // 🔧 EDIT: heading above the envelope
         //   • Wrap words in *stars* for a pink highlighter effect. The first line becomes big cursive.
         ps: "", // 🔧 optional P.S. shown under the letter
@@ -6776,7 +6915,8 @@
 
       /* ---------- Background twinkling stars (70 tiny dots) ---------- */
       const sky = $("#sky");
-      for (let i = 0; i < 70; i++) {
+      const LITE = matchMedia("(max-width:700px), (pointer:coarse)").matches;
+      for (let i = 0; i < (LITE ? 32 : 70); i++) {
         const s = document.createElement("i"),
           z = 1 + Math.random() * 2.2;
         s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${z}px;height:${z}px;opacity:${0.4 + Math.random() * 0.6};animation-delay:${-Math.random() * 3}s;animation-duration:${2 + Math.random() * 3}s`;
@@ -6962,7 +7102,12 @@
           },
           pause() {
             want = false;
-            if (yt && yt.pauseVideo && yt.getPlayerState && yt.getPlayerState() === 1)
+            if (
+              yt &&
+              yt.pauseVideo &&
+              yt.getPlayerState &&
+              yt.getPlayerState() === 1
+            )
               yt.pauseVideo();
           },
           fail() {
@@ -6981,12 +7126,23 @@
             videoId: id,
             width: "100%",
             height: "100%",
-            playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
+            playerVars: {
+              playsinline: 1,
+              rel: 0,
+              modestbranding: 1,
+              controls: 0,
+              disablekb: 1,
+              fs: 0,
+              iv_load_policy: 3,
+              showinfo: 0,
+            },
             events: {
               onReady: () => {
                 if (want) yt.playVideo();
               },
               onStateChange: (e) => {
+                const sh = $("#vshield");
+                if (sh) sh.classList.toggle("on", e.data === 1 || e.data === 3);
                 if (e.data === 1) emit("play");
                 else if (e.data === 2) emit("pause");
                 else if (e.data === 0) emit("ended");
@@ -7151,12 +7307,13 @@
             curW.appendChild(c);
             typeN++;
             if (typeN % 2 === 0) SFX.tick();
-            if (typeN % 3 === 0) {
+            if (typeN % (LITE ? 8 : 4) === 0) {
               const r = c.getBoundingClientRect();
               sparkAt(r.right, r.top + r.height * 0.4);
             }
           }
-          paper.scrollTop = paper.scrollHeight;
+          if (typeN % 4 === 0 || "\n".includes(ch))
+            paper.scrollTop = paper.scrollHeight;
           let d = CONFIG.typingSpeed;
           if (".!?".includes(ch)) d *= 9;
           else if (ch === ",") d *= 4;
@@ -7172,7 +7329,7 @@
       // Build floating hearts / petals / sparkles (26) and fireflies (16) once
       (function buildFx() {
         const bits = ["💖", "🌸", "✨", "💛", "🌷", "⭐", "🦋", "💫"]; // 🔧 you can swap these emojis
-        for (let i = 0; i < 26; i++) {
+        for (let i = 0; i < (LITE ? 12 : 26); i++) {
           const f = document.createElement("span");
           f.className = "fl";
           f.textContent = bits[i % bits.length];
@@ -7182,7 +7339,7 @@
             `--dx:${(Math.random() - 0.5) * 140}px;--rot:${(Math.random() - 0.5) * 360}deg`;
           fx.appendChild(f);
         }
-        for (let i = 0; i < 16; i++) {
+        for (let i = 0; i < (LITE ? 7 : 16); i++) {
           const f = document.createElement("i");
           f.className = "ff";
           f.style.cssText =
@@ -7668,11 +7825,25 @@
           const m = /^(.*?)(\.[A-Za-z0-9]+)?$/.exec(g.img),
             base = m[1],
             ext = m[2] || "",
-            exts = [ext, ".jpg", ".jpeg", ".png", ".webp", ".JPG", ".JPEG", ".PNG", ".jfif", ".heic"],
+            exts = [
+              ext,
+              ".jpg",
+              ".jpeg",
+              ".png",
+              ".webp",
+              ".JPG",
+              ".JPEG",
+              ".PNG",
+              ".jfif",
+              ".heic",
+            ],
             names = [];
-          [base, base.toLowerCase(), base.replace(/_/g, "-"), base.replace(/ /g, "_")].forEach((b) =>
-            exts.forEach((e) => names.push(b + e)),
-          );
+          [
+            base,
+            base.toLowerCase(),
+            base.replace(/_/g, "-"),
+            base.replace(/ /g, "_"),
+          ].forEach((b) => exts.forEach((e) => names.push(b + e)));
           const tries = [...new Set(names)];
           g.tryLoad = (done) => {
             let i = 0;
@@ -9148,6 +9319,11 @@
           buzz(40);
         };
       })();
+    </script>
+    <script>
+      document.addEventListener("visibilitychange", () =>
+        document.body.classList.toggle("tabhidden", document.hidden),
+      );
     </script>
   </body>
 </html>
