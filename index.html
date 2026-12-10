@@ -5682,6 +5682,33 @@
 #screen.fakefs{position:fixed;inset:0;z-index:60;width:100vw;height:100vh;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:#000;display:flex;align-items:center;justify-content:center;transform:none}
 #screen.fakefs .yt{width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:0}
 </style>
+<style>
+/* ═════════ v25 · LOW-END PHONE MODE: same look, far less work for the phone ═════════ */
+/* pages she isn't looking at stop animating */
+.scene:not(.on),.scene:not(.on) *,.scene:not(.on) *::before,.scene:not(.on) *::after,
+#introFx:not(.on) *,#letterFx:not(.on) *,#wishFx *{animation-play-state:paused!important}
+/* blurs / glows / blend modes are the #1 cause of lag → off (the soft look stays via gradients) */
+.scene:not(#sJokes) *,.scene:not(#sJokes) *::before,.scene:not(#sJokes) *::after,#sky *,#introFx *,#letterFx *{filter:none!important}
+*,*::before,*::after{mix-blend-mode:normal!important;backdrop-filter:none!important}
+/* flip cards */
+.cards::before{display:none!important} /* the drifting glow box behind the cards */
+.card .f::after,.card .b::after,.card .b .pic::before{display:none!important}
+.card .in,.card:not(.flip){animation:none!important}
+.card.flip .b{box-shadow:0 0 14px #ffd98acc!important}
+.card .in{will-change:transform}
+/* then-vs-now slider */
+.tn-pic i{display:none!important}
+.tn-view::before,.tn-petal{display:none!important}
+.tn-knob,.tn-line{animation:none!important}
+.tn-line,.tn-knob{box-shadow:none!important}
+#tnThen,#tnNow{will-change:clip-path}
+/* letter */
+#letterFx .rib,#letterFx .blob{display:none!important}
+.lstage::before,.lstage.fx::before,.lback,.lorbit{animation:none!important}
+.paper{box-shadow:0 8px 20px rgba(0,0,0,.35)!important}
+/* background */
+#sky i{animation:none!important}
+</style>
 </head>
   <body>
     <!-- Background layer: stars are added by JavaScript below -->
@@ -6696,7 +6723,7 @@
       /* ---------- Background twinkling stars (70 tiny dots) ---------- */
       const sky = $("#sky");
       const LITE = matchMedia("(max-width:700px), (pointer:coarse)").matches;
-      for (let i = 0; i < (LITE ? 32 : 70); i++) {
+      for (let i = 0; i < (LITE ? 14 : 40); i++) {
         const s = document.createElement("i"),
           z = 1 + Math.random() * 2.2;
         s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${z}px;height:${z}px;opacity:${0.4 + Math.random() * 0.6};animation-delay:${-Math.random() * 3}s;animation-duration:${2 + Math.random() * 3}s`;
@@ -6724,14 +6751,14 @@
         const L = $("#introFx"),
           balloons = ["🎈", "🎈", "💖", "🎀", "🎈", "🌸"],
           conf = ["✨", "⭐", "💛", "🎊", "🌟", "💫"];
-        for (let n = 0; n < 9; n++) {
+        for (let n = 0; n < (LITE ? 4 : 9); n++) {
           const b = document.createElement("span");
           b.className = "bl";
           b.textContent = balloons[n % balloons.length];
           b.style.cssText = `left:${Math.random() * 94}%;font-size:${1.6 + Math.random() * 1.4}rem;animation-duration:${12 + Math.random() * 10}s;animation-delay:${-Math.random() * 20}s;--dx:${(Math.random() - 0.5) * 120}px;--rot:${(Math.random() - 0.5) * 50}deg`;
           L.appendChild(b);
         }
-        for (let n = 0; n < 22; n++) {
+        for (let n = 0; n < (LITE ? 8 : 22); n++) {
           const c = document.createElement("span");
           c.className = "cf";
           c.textContent = conf[n % conf.length];
@@ -6741,6 +6768,7 @@
         let last = 0;
         const bits = ["🌸", "✨", "🌷", "💮"];
         function trail(x, y) {
+          if (LITE) return; // no cursor trail on phones
           const now = Date.now();
           if (now - last < 70) return;
           last = now;
@@ -7103,8 +7131,8 @@
             c.textContent = ch;
             curW.appendChild(c);
             typeN++;
-            if (typeN % 2 === 0) SFX.tick();
-            if (typeN % (LITE ? 8 : 4) === 0) {
+            if (typeN % 3 === 0) SFX.tick();
+            if (typeN % (LITE ? 18 : 8) === 0) {
               const r = c.getBoundingClientRect();
               sparkAt(r.right, r.top + r.height * 0.4);
             }
@@ -7126,7 +7154,7 @@
       // Build floating hearts / petals / sparkles (26) and fireflies (16) once
       (function buildFx() {
         const bits = ["💖", "🌸", "✨", "💛", "🌷", "⭐", "🦋", "💫"]; // 🔧 you can swap these emojis
-        for (let i = 0; i < (LITE ? 12 : 26); i++) {
+        for (let i = 0; i < (LITE ? 6 : 16); i++) {
           const f = document.createElement("span");
           f.className = "fl";
           f.textContent = bits[i % bits.length];
@@ -7136,7 +7164,7 @@
             `--dx:${(Math.random() - 0.5) * 140}px;--rot:${(Math.random() - 0.5) * 360}deg`;
           fx.appendChild(f);
         }
-        for (let i = 0; i < (LITE ? 7 : 16); i++) {
+        for (let i = 0; i < (LITE ? 3 : 10); i++) {
           const f = document.createElement("i");
           f.className = "ff";
           f.style.cssText =
@@ -7471,8 +7499,8 @@
         cards.forEach((c, i) => {
           let flippedOnce = false;
           c.addEventListener("pointermove", (e) => {
-            // 3D tilt that follows the finger / mouse
-            if (c.classList.contains("flip")) return;
+            // 3D tilt that follows the mouse (off for touch screens → no lag on phones)
+            if (e.pointerType === "touch" || c.classList.contains("flip")) return;
             const r = c.getBoundingClientRect();
             const x = (e.clientX - r.left) / r.width - 0.5,
               y = (e.clientY - r.top) / r.height - 0.5;
@@ -7572,7 +7600,7 @@
           if (!ln.classList.contains("hide")) stk.style.display = "flex";
         }).observe(ln, { attributes: true, attributeFilter: ["class"] });
         pa.addEventListener("pointermove", (e) => {
-          if (R() < 0.12) {
+          if (!LITE && R() < 0.12) {
             const r = pa.getBoundingClientRect();
             const h = document.createElement("span");
             h.className = "fxp";
@@ -7586,6 +7614,7 @@
         document.querySelectorAll("#cards .card").forEach((c, i) => {
           c.style.setProperty("--ci", i);
           c.addEventListener("pointermove", (e) => {
+            if (LITE) return;
             const r = c.getBoundingClientRect();
             c.style.setProperty(
               "--mx",
@@ -7709,17 +7738,20 @@
           e.style.cssText = `left:${j * 11 + 2}%;--t:${5 + Math.random() * 4}s;--d:${-Math.random() * 8}s;--dx:${(Math.random() - 0.5) * 90}px`;
           view.appendChild(e);
         }
-        function set(v) {
-          const before = x,
-            t = performance.now();
-          x = Math.max(0, Math.min(100, v));
+        let pend = 0, sL = -1, sR = -1, sN = -1;
+        function paint() {
+          pend = 0;
           view.style.setProperty("--x", x + "%");
-          view.setAttribute("aria-valuenow", Math.round(x));
-          $("#tnL").style.opacity = x < 30 ? 0 : 1;
-          $("#tnR").style.opacity = x > 70 ? 0 : 1;
-          view.querySelector(".tn-line").style.opacity =
-            x < 2 || x > 98 ? 0 : 1;
-          if (Math.abs(x - before) > 0.6 && t - lastBit > 55) {
+          const l = x < 30 ? 0 : 1, r = x > 70 ? 0 : 1, n = x < 2 || x > 98 ? 0 : 1;
+          if (l !== sL) { sL = l; $("#tnL").style.opacity = l; }
+          if (r !== sR) { sR = r; $("#tnR").style.opacity = r; }
+          if (n !== sN) { sN = n; view.querySelector(".tn-line").style.opacity = n; }
+        }
+        function set(v) {
+          const before = x, t = performance.now();
+          x = Math.max(0, Math.min(100, v));
+          if (!pend) { pend = 1; requestAnimationFrame(paint); } // ≤ 1 repaint per frame
+          if (Math.abs(x - before) > 0.6 && t - lastBit > 280) {
             lastBit = t;
             bits(1, ["✨", "💖", "⭐", "🌸"], 90);
           }
