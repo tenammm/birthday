@@ -4972,7 +4972,7 @@
         }
       }
     </style>
-    
+
     <style>
       /* ═════════ 🌷 THE GARDEN GIFT ═════════ */
       #s6 > * {
@@ -5631,58 +5631,321 @@
         }
       }
     </style>
-  
-<style>
-/* ═════════ v22 tweaks ═════════ */
-/* 💌 letter: the glow behind the paper no longer stretches the layout → Next sits right under the paper */
-.lstage{position:relative}
-.lstage::before{grid-area:auto;position:absolute;left:50%;top:50%;margin:calc(min(560px,90vh)/-2) 0 0 calc(min(560px,100vw)/-2)}
-#sLetter #envHint.off{display:none}
-#letterNext{margin-top:16px}
-/* 🎬 video fills the whole screen */
-#screen:fullscreen{width:100vw;height:100vh;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:#000;box-shadow:none;display:flex;align-items:center;justify-content:center;transform:none}
-#screen:fullscreen .yt{width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:0}
-#screen:-webkit-full-screen{width:100vw;height:100vh;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:#000;box-shadow:none;display:flex;align-items:center;justify-content:center;transform:none}
-#screen:-webkit-full-screen .yt{width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:0}
-/* 🍰 DECORATE-THE-CAKE FINALE (only transform/opacity animate → smooth) */
-#party{position:fixed;inset:0;z-index:9;overflow:hidden;opacity:0;visibility:hidden;transition:opacity 1s,visibility 0s 1s;background:linear-gradient(180deg,#ffd9e8,#ffb3d1 55%,#e6a2ff)}
-#party.on{opacity:1;visibility:visible;transition-delay:0s}
-#party::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity 1.2s;background:radial-gradient(ellipse at 50% 70%,#4a2068,#1b0d3a 75%)}
-#party.dim::before{opacity:1}
-#pcv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-.p-col{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 12px 24px}
-.p-title{display:flex;flex-direction:column;align-items:center;gap:2px;height:0;overflow:visible;pointer-events:none}
-#party.neon .p-title{height:auto;margin-bottom:6px}
-.p-word{display:flex;gap:3px}
-.p-word i{--s:min(11vw,6.4vh,46px);display:block;width:calc(var(--s)*.82);font-style:normal;font-weight:900;font-size:var(--s);line-height:1.15;
-  font-family:"Trebuchet MS","Arial Rounded MT Bold",system-ui,sans-serif;color:#fff;opacity:0;
-  text-shadow:0 0 5px #fff,0 0 14px var(--c),0 0 30px var(--c)}
-#party.neon .p-word i{animation:nOn 1s linear both;animation-delay:calc(var(--k)*.1s)}
-@keyframes nOn{0%{opacity:0}10%{opacity:1}18%{opacity:.15}28%{opacity:1}40%{opacity:.35}55%,100%{opacity:1}}
-.p-name{font-family:"Dancing Script",cursive;font-weight:700;font-size:min(20vw,9vh,96px);line-height:1.1;opacity:0;transform:scale(.4);height:0;overflow:visible;
-  transition:opacity .7s,transform .9s cubic-bezier(.3,1.6,.5,1);color:#fff3cf;text-shadow:0 0 14px rgba(255,160,200,.9);pointer-events:none}
-.p-name.on{opacity:1;transform:none;height:auto}
-.p-stage{position:relative;width:min(88vw,380px,44vh);flex:none;margin-top:8px;touch-action:manipulation}
-.p-stage::before{content:"";position:absolute;inset:-16% -22%;opacity:0;transition:opacity 1.2s;pointer-events:none;background:radial-gradient(circle,rgba(255,200,120,.55),transparent 65%)}
-#party.dim .p-stage::before{opacity:1}
-.p-stage svg{display:block;width:100%;height:auto;overflow:visible;animation:pRise .9s cubic-bezier(.2,1.3,.4,1) both}
-@keyframes pRise{from{opacity:0;transform:translateY(70px) scale(.85)}to{opacity:1;transform:none}}
-.p-stage .flame{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
-#party.dim .p-stage .flame{opacity:1;transition:opacity .3s calc(var(--i)*.25s);animation:pFlick .2s ease-in-out infinite alternate}
-@keyframes pFlick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.92,1.1) rotate(3deg)}}
-#party.out .p-stage .flame{opacity:0;animation:none}
-.p-stage .flame{transition:opacity .25s}
-.p-stage.tap{cursor:pointer}
-.p-cap{min-height:3.4em;margin-top:8px;max-width:340px;font:700 1.4rem/1.3 "Caveat",cursive;white-space:pre-line;color:#7a2f7e}
-#party.dim .p-cap{color:#fff}
-#pNext{flex:none;margin-top:6px;opacity:0;visibility:hidden;background:var(--gold);color:var(--deep);transition:opacity .8s}
-#pNext.on{opacity:1;visibility:visible}
-</style>
-<style>
-#screen.fakefs{position:fixed;inset:0;z-index:60;width:100vw;height:100vh;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:#000;display:flex;align-items:center;justify-content:center;transform:none}
-#screen.fakefs .yt{width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:0}
-</style>
-</head>
+
+    <style>
+      /* ═════════ v22 tweaks ═════════ */
+      /* 💌 letter: the glow behind the paper no longer stretches the layout → Next sits right under the paper */
+      .lstage {
+        position: relative;
+      }
+      .lstage::before {
+        grid-area: auto;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        margin: calc(min(560px, 90vh) / -2) 0 0 calc(min(560px, 100vw) / -2);
+      }
+      #sLetter #envHint.off {
+        display: none;
+      }
+      #letterNext {
+        margin-top: 16px;
+      }
+      /* 🎬 video fills the whole screen */
+      #screen:fullscreen {
+        width: 100vw;
+        height: 100vh;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: #000;
+        box-shadow: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: none;
+      }
+      #screen:fullscreen .yt {
+        width: 100%;
+        height: 100%;
+        max-height: none;
+        aspect-ratio: auto;
+        border-radius: 0;
+      }
+      #screen:-webkit-full-screen {
+        width: 100vw;
+        height: 100vh;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: #000;
+        box-shadow: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: none;
+      }
+      #screen:-webkit-full-screen .yt {
+        width: 100%;
+        height: 100%;
+        max-height: none;
+        aspect-ratio: auto;
+        border-radius: 0;
+      }
+      /* 🍰 DECORATE-THE-CAKE FINALE (only transform/opacity animate → smooth) */
+      #party {
+        position: fixed;
+        inset: 0;
+        z-index: 9;
+        overflow: hidden;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 1s,
+          visibility 0s 1s;
+        background: linear-gradient(180deg, #ffd9e8, #ffb3d1 55%, #e6a2ff);
+      }
+      #party.on {
+        opacity: 1;
+        visibility: visible;
+        transition-delay: 0s;
+      }
+      #party::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 1.2s;
+        background: radial-gradient(ellipse at 50% 70%, #4a2068, #1b0d3a 75%);
+      }
+      #party.dim::before {
+        opacity: 1;
+      }
+      #pcv {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 3;
+      }
+      .p-col {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 12px 12px 24px;
+      }
+      .p-title {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        height: 0;
+        overflow: visible;
+        pointer-events: none;
+      }
+      #party.neon .p-title {
+        height: auto;
+        margin-bottom: 6px;
+      }
+      .p-word {
+        display: flex;
+        gap: 3px;
+      }
+      .p-word i {
+        --s: min(11vw, 6.4vh, 46px);
+        display: block;
+        width: calc(var(--s) * 0.82);
+        font-style: normal;
+        font-weight: 900;
+        font-size: var(--s);
+        line-height: 1.15;
+        font-family:
+          "Trebuchet MS", "Arial Rounded MT Bold", system-ui, sans-serif;
+        color: #fff;
+        opacity: 0;
+        text-shadow:
+          0 0 5px #fff,
+          0 0 14px var(--c),
+          0 0 30px var(--c);
+      }
+      #party.neon .p-word i {
+        animation: nOn 1s linear both;
+        animation-delay: calc(var(--k) * 0.1s);
+      }
+      @keyframes nOn {
+        0% {
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        18% {
+          opacity: 0.15;
+        }
+        28% {
+          opacity: 1;
+        }
+        40% {
+          opacity: 0.35;
+        }
+        55%,
+        100% {
+          opacity: 1;
+        }
+      }
+      .p-name {
+        font-family: "Dancing Script", cursive;
+        font-weight: 700;
+        font-size: min(20vw, 9vh, 96px);
+        line-height: 1.1;
+        opacity: 0;
+        transform: scale(0.4);
+        height: 0;
+        overflow: visible;
+        transition:
+          opacity 0.7s,
+          transform 0.9s cubic-bezier(0.3, 1.6, 0.5, 1);
+        color: #fff3cf;
+        text-shadow: 0 0 14px rgba(255, 160, 200, 0.9);
+        pointer-events: none;
+      }
+      .p-name.on {
+        opacity: 1;
+        transform: none;
+        height: auto;
+      }
+      .p-stage {
+        position: relative;
+        width: min(88vw, 380px, 44vh);
+        flex: none;
+        margin-top: 8px;
+        touch-action: manipulation;
+      }
+      .p-stage::before {
+        content: "";
+        position: absolute;
+        inset: -16% -22%;
+        opacity: 0;
+        transition: opacity 1.2s;
+        pointer-events: none;
+        background: radial-gradient(
+          circle,
+          rgba(255, 200, 120, 0.55),
+          transparent 65%
+        );
+      }
+      #party.dim .p-stage::before {
+        opacity: 1;
+      }
+      .p-stage svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+        animation: pRise 0.9s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+      }
+      @keyframes pRise {
+        from {
+          opacity: 0;
+          transform: translateY(70px) scale(0.85);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .p-stage .flame {
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+      }
+      #party.dim .p-stage .flame {
+        opacity: 1;
+        transition: opacity 0.3s calc(var(--i) * 0.25s);
+        animation: pFlick 0.2s ease-in-out infinite alternate;
+      }
+      @keyframes pFlick {
+        from {
+          transform: scale(1, 1) rotate(-3deg);
+        }
+        to {
+          transform: scale(0.92, 1.1) rotate(3deg);
+        }
+      }
+      #party.out .p-stage .flame {
+        opacity: 0;
+        animation: none;
+      }
+      .p-stage .flame {
+        transition: opacity 0.25s;
+      }
+      .p-stage.tap {
+        cursor: pointer;
+      }
+      .p-cap {
+        min-height: 3.4em;
+        margin-top: 8px;
+        max-width: 340px;
+        font:
+          700 1.4rem/1.3 "Caveat",
+          cursive;
+        white-space: pre-line;
+        color: #7a2f7e;
+      }
+      #party.dim .p-cap {
+        color: #fff;
+      }
+      #pNext {
+        flex: none;
+        margin-top: 6px;
+        opacity: 0;
+        visibility: hidden;
+        background: var(--gold);
+        color: var(--deep);
+        transition: opacity 0.8s;
+      }
+      #pNext.on {
+        opacity: 1;
+        visibility: visible;
+      }
+    </style>
+    <style>
+      #screen.fakefs {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        width: 100vw;
+        height: 100vh;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: none;
+      }
+      #screen.fakefs .yt {
+        width: 100%;
+        height: 100%;
+        max-height: none;
+        aspect-ratio: auto;
+        border-radius: 0;
+      }
+    </style>
+  </head>
   <body>
     <!-- Background layer: stars are added by JavaScript below -->
     <div id="sky">
@@ -6057,21 +6320,12 @@
 
     <!-- ═════════ SCENE 3: Video (video comes from CONFIG.video) ═════════ -->
     <section class="scene" id="s3">
-      <div class="tag">a birthday original</div>
-      <h2 class="vh">
-        Wishes for <span class="nm"></span><em>from the people who love her</em>
-      </h2>
-      <p class="sub" id="vsub">
-        Your friends got together to say something. Press play.
-      </p>
+      <h2 class="vh">A message for u 💌</h2>
+      <p class="sub" id="vsub" style="display: none"></p>
       <!-- The poster and the video screen share the same spot (.stage) and cross-fade -->
       <div class="stage">
         <button class="starbtn" id="starbtn" aria-label="play">
-          <span class="pt">★ ORIGINAL</span>
           <span class="ring">▶</span>
-          <span class="pn"
-            >Happy Birthday<small>a film by your friends</small></span
-          >
         </button>
         <div class="screen" id="screen">
           <!-- The video link is set in CONFIG.video (JavaScript below) -->
@@ -6082,7 +6336,7 @@
           <div class="ph" id="vph"><b>🎞️</b>Your video goes here!</div>
         </div>
       </div>
-      <div class="vtitle" id="vtitle">made with love, just for you</div>
+      <div class="vtitle" id="vtitle" style="display: none"></div>
       <button class="btn hide" data-next>Next</button>
     </section>
 
@@ -6218,15 +6472,15 @@
         //   • "msg" is the text shown over the bottom of that photo after the card flips.
         //   • If a photo is missing/wrong name, a cute emoji placeholder shows instead.
         cards: [
-          { img: "first.jpg", msg: "This smile. Unfair. 😭" }, // 🔧 EDIT photo 1 + message
-          { img: "second.jpg", msg: "Your laugh is my favorite notification." }, // 🔧 EDIT photo 2 + message
-          { img: "third.jpg", msg: "You make ordinary days feel special." }, // 🔧 EDIT photo 3 + message
-          { img: "fourth.jpg", msg: "Way cooler than you think. Seriously." }, // 🔧 EDIT photo 4 + message
+          { img: "first.jpg", msg: "ko lai chai hereko hola khai!!" }, // 🔧 EDIT photo 1 + message
+          { img: "second.jpg", msg: "mo lai nai kho j ko holai mathi haredai" }, // 🔧 EDIT photo 2 + message
+          { img: "third.jpg", msg: "k saro nakali hawww mero waifu taaa." }, // 🔧 EDIT photo 3 + message
+          { img: "fourth.jpg", msg: "just enough muscle to give me tokshing" }, // 🔧 EDIT photo 4 + message
           {
             img: "seventh.jpg",
-            msg: "Talking to you is the best part of my night 🌙",
+            msg: "why r u hiding ur face haw babyyyyyy!!!",
           }, // 🔧 EDIT photo 5 + message
-          { img: "sixth.jpg", msg: "Okay fine… you've got my attention. 😌" }, // 🔧 EDIT photo 6 + message
+          { img: "sixth.jpg", msg: "umauahhhhhhhhhhh" }, // 🔧 EDIT photo 6 + message
         ],
         // (Want more or fewer photos? Just add or delete lines above. 4 or 6 looks best.)
 
@@ -6918,19 +7172,29 @@
               showinfo: 0,
             },
             events: {
-              onApiChange: () => { try { yt.unloadModule("captions"); yt.unloadModule("cc"); } catch (_) {} }, // 💬 keep captions OFF
+              onApiChange: () => {
+                try {
+                  yt.unloadModule("captions");
+                  yt.unloadModule("cc");
+                } catch (_) {}
+              }, // 💬 keep captions OFF
               onReady: () => {
-                try { yt.unloadModule("captions"); yt.unloadModule("cc"); } catch (_) {} // 💬 captions OFF
+                try {
+                  yt.unloadModule("captions");
+                  yt.unloadModule("cc");
+                } catch (_) {} // 💬 captions OFF
                 if (want) yt.playVideo();
               },
               onStateChange: (e) => {
                 const sh = $("#vshield");
                 if (sh) sh.classList.toggle("on", e.data === 1 || e.data === 3);
                 if (e.data === 1) {
-                  try { yt.unloadModule("captions"); yt.unloadModule("cc"); } catch (_) {}
+                  try {
+                    yt.unloadModule("captions");
+                    yt.unloadModule("cc");
+                  } catch (_) {}
                   emit("play");
-                }
-                else if (e.data === 2) emit("pause");
+                } else if (e.data === 2) emit("pause");
                 else if (e.data === 0) emit("ended");
               },
               onError: () => api.fail(),
@@ -6950,10 +7214,18 @@
         b.classList.add("fade");
       }
       v.addEventListener("ended", () => {}); // (error → placeholder box is handled inside the player above)
-      v.addEventListener("ended", () => { // leave fullscreen when the video ends so she sees Next
+      v.addEventListener("ended", () => {
+        // leave fullscreen when the video ends so she sees Next
         $("#screen").classList.remove("fakefs");
-        const fe = document.fullscreenElement || document.webkitFullscreenElement;
-        if (fe) { const x = document.exitFullscreen || document.webkitExitFullscreen; try { const p = x.call(document); if (p && p.catch) p.catch(() => {}); } catch (_) {} }
+        const fe =
+          document.fullscreenElement || document.webkitFullscreenElement;
+        if (fe) {
+          const x = document.exitFullscreen || document.webkitExitFullscreen;
+          try {
+            const p = x.call(document);
+            if (p && p.catch) p.catch(() => {});
+          } catch (_) {}
+        }
       });
       v.addEventListener("ended", showNext); // Next button appears when the video finishes…
       $("#starbtn").onclick = () => {
@@ -6963,10 +7235,19 @@
         $("#starbtn").classList.add("gone"); // star grows a little + fades out
         $("#vsub").style.opacity = 0; // the hint text fades out
         $("#screen").classList.add("show"); // the screen zooms in at the same time (cross-fade = smooth)
-        { // 🎬 FULLSCREEN right on her tap (must happen inside the tap)
-          const el = $("#screen"), f = el.requestFullscreen || el.webkitRequestFullscreen;
+        {
+          // 🎬 FULLSCREEN right on her tap (must happen inside the tap)
+          const el = $("#screen"),
+            f = el.requestFullscreen || el.webkitRequestFullscreen;
           const fake = () => el.classList.add("fakefs"); // phones that block real fullscreen (iPhone): fill the whole screen anyway
-          if (f) { try { const p = f.call(el); if (p && p.catch) p.catch(fake); } catch (_) { fake(); } } else fake();
+          if (f) {
+            try {
+              const p = f.call(el);
+              if (p && p.catch) p.catch(fake);
+            } catch (_) {
+              fake();
+            }
+          } else fake();
         }
         $("#vtitle").classList.add("on");
         v.play(); // starts playing right on her tap
@@ -7042,7 +7323,10 @@
         const b = $("#letterNext");
         b.classList.remove("hide");
         b.classList.add("fade");
-        setTimeout(() => b.scrollIntoView({ behavior: "smooth", block: "nearest" }), 500);
+        setTimeout(
+          () => b.scrollIntoView({ behavior: "smooth", block: "nearest" }),
+          500,
+        );
       }
       $("#env").onclick = () => {
         if (letterOpened) return;
@@ -7892,31 +8176,76 @@
    bunny, bear and kitty hop in → balloon letters → her name → fireworks
    ═════════════════════════════════════════════════════════════ */
       (function party() {
-        const root = $("#party"), cv = $("#pcv"), cx = cv.getContext("2d"), F = CONFIG.finale, R = Math.random;
-        const cols = ["#ffd98a", "#ff9ec4", "#c9a2ff", "#9fe8ff", "#ffb36b", "#b8f2c2"];
-        const sfx = (n, ...a) => { try { SFX[n] && SFX[n](...a); } catch (_) {} };
-        let ps = [], raf = 0, timers = [], run = false, state = "unlit", W = 0, H = 0, D = 1;
+        const root = $("#party"),
+          cv = $("#pcv"),
+          cx = cv.getContext("2d"),
+          F = CONFIG.finale,
+          R = Math.random;
+        const cols = [
+          "#ffd98a",
+          "#ff9ec4",
+          "#c9a2ff",
+          "#9fe8ff",
+          "#ffb36b",
+          "#b8f2c2",
+        ];
+        const sfx = (n, ...a) => {
+          try {
+            SFX[n] && SFX[n](...a);
+          } catch (_) {}
+        };
+        let ps = [],
+          raf = 0,
+          timers = [],
+          run = false,
+          state = "unlit",
+          W = 0,
+          H = 0,
+          D = 1;
         const at = (ms, f) => timers.push(setTimeout(f, ms));
         let k = 0;
-        $("#pTitle").innerHTML = F.line1.toUpperCase().split(/\s+/).map((w) =>
-          `<div class="p-word">${[...w].map((c) => `<i style="--k:${k};--c:${cols[k++ % 6]}">${c}</i>`).join("")}</div>`).join("");
+        $("#pTitle").innerHTML = F.line1
+          .toUpperCase()
+          .split(/\s+/)
+          .map(
+            (w) =>
+              `<div class="p-word">${[...w].map((c) => `<i style="--k:${k};--c:${cols[k++ % 6]}">${c}</i>`).join("")}</div>`,
+          )
+          .join("");
         $("#pName").textContent = F.name;
         const frost = (x, y, w, c) => {
           let d = `M${x} ${y + 8} Q${x} ${y} ${x + 10} ${y} H${x + w - 10} Q${x + w} ${y} ${x + w} ${y + 8}`;
-          const n = Math.round(w / 24), st = w / n;
-          for (let i = n; i > 0; i--) d += ` q${-st / 2} ${i % 2 ? 24 : 14} ${-st} 0`;
+          const n = Math.round(w / 24),
+            st = w / n;
+          for (let i = n; i > 0; i--)
+            d += ` q${-st / 2} ${i % 2 ? 24 : 14} ${-st} 0`;
           return `<path d="${d}Z" fill="${c}"/>`;
         };
-        const tier = (x, y, w, h, c, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${c}"/>${frost(x, y, w, f)}`;
-        const candle = (x, i) => `<rect x="${x - 4}" y="62" width="8" height="30" rx="3" fill="#fff"/><path d="M${x - 4} 70 l8 -5 M${x - 4} 82 l8 -5" stroke="#ff7aa8" stroke-width="3"/><g class="flame" style="--i:${i}"><path d="M${x} 38 C${x + 10} 50 ${x + 8} 60 ${x} 60 C${x - 8} 60 ${x - 10} 50 ${x} 38Z" fill="#ffd24a"/><circle cx="${x}" cy="53" r="4" fill="#fff6c4"/></g>`;
-        const cakeSvg = () => `<svg viewBox="0 0 400 300" role="img" aria-label="a birthday cake with candles">
+        const tier = (x, y, w, h, c, f) =>
+          `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${c}"/>${frost(x, y, w, f)}`;
+        const candle = (x, i) =>
+          `<rect x="${x - 4}" y="62" width="8" height="30" rx="3" fill="#fff"/><path d="M${x - 4} 70 l8 -5 M${x - 4} 82 l8 -5" stroke="#ff7aa8" stroke-width="3"/><g class="flame" style="--i:${i}"><path d="M${x} 38 C${x + 10} 50 ${x + 8} 60 ${x} 60 C${x - 8} 60 ${x - 10} 50 ${x} 38Z" fill="#ffd24a"/><circle cx="${x}" cy="53" r="4" fill="#fff6c4"/></g>`;
+        const cakeSvg =
+          () => `<svg viewBox="0 0 400 300" role="img" aria-label="a birthday cake with candles">
           <ellipse cx="200" cy="272" rx="118" ry="13" fill="#f6e7ff"/><rect x="190" y="272" width="20" height="18" fill="#d9c8ee"/><ellipse cx="200" cy="292" rx="46" ry="7" fill="#d9c8ee"/>
           ${tier(105, 205, 190, 66, "#ff8fb8", "#fff")}${tier(130, 148, 140, 60, "#ffd98a", "#ff9ec4")}${tier(156, 92, 88, 58, "#c9a2ff", "#fff")}
           ${[164, 182, 200, 218, 236].map(candle).join("")}</svg>`;
         function burst(x, y, n, up) {
           for (let i = 0; i < n && ps.length < 200; i++) {
-            const a = up + (R() - 0.5) * 1.2, v = 6 + R() * 9;
-            ps.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, d: 0.009 + R() * 0.006, c: cols[(R() * 6) | 0], w: 6 + R() * 5, r: R() * 6, vr: (R() - 0.5) * 0.4 });
+            const a = up + (R() - 0.5) * 1.2,
+              v = 6 + R() * 9;
+            ps.push({
+              x,
+              y,
+              vx: Math.cos(a) * v,
+              vy: Math.sin(a) * v,
+              l: 1,
+              d: 0.009 + R() * 0.006,
+              c: cols[(R() * 6) | 0],
+              w: 6 + R() * 5,
+              r: R() * 6,
+              vr: (R() - 0.5) * 0.4,
+            });
           }
           if (!raf) raf = requestAnimationFrame(loop);
         }
@@ -7924,35 +8253,76 @@
           cx.setTransform(D, 0, 0, D, 0, 0);
           cx.clearRect(0, 0, W, H);
           ps = ps.filter((p) => {
-            p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.22; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.l -= p.d;
+            p.vx *= 0.985;
+            p.vy = p.vy * 0.985 + 0.22;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.r += p.vr;
+            p.l -= p.d;
             if (p.l <= 0 || p.y > H + 20) return false;
-            const c = Math.cos(p.r), sn = Math.sin(p.r);
+            const c = Math.cos(p.r),
+              sn = Math.sin(p.r);
             cx.setTransform(D * c, D * sn, -D * sn, D * c, D * p.x, D * p.y);
             cx.fillStyle = p.c;
             cx.fillRect(-p.w / 2, -p.w / 4, p.w, p.w / 2);
             return true;
           });
           raf = ps.length && run ? requestAnimationFrame(loop) : 0;
-          if (!raf) { cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); }
+          if (!raf) {
+            cx.setTransform(1, 0, 0, 1, 0, 0);
+            cx.clearRect(0, 0, cv.width, cv.height);
+          }
         }
         let mic = null;
-        function stopMic() { if (mic) { try { mic.stream.getTracks().forEach((t) => t.stop()); mic.ctx.close(); } catch (_) {} clearInterval(mic.iv); mic = null; } }
-        function listen() { // 🎤 blow into the phone mic (tapping the flames works too)
+        function stopMic() {
+          if (mic) {
+            try {
+              mic.stream.getTracks().forEach((t) => t.stop());
+              mic.ctx.close();
+            } catch (_) {}
+            clearInterval(mic.iv);
+            mic = null;
+          }
+        }
+        function listen() {
+          // 🎤 blow into the phone mic (tapping the flames works too)
           try {
-            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
-            navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } }).then((stream) => {
-              if (state !== "lit") { stream.getTracks().forEach((t) => t.stop()); return; }
-              const ctx = new (window.AudioContext || window.webkitAudioContext)(), an = ctx.createAnalyser(), src = ctx.createMediaStreamSource(stream);
-              an.fftSize = 512; src.connect(an);
-              const buf = new Uint8Array(an.fftSize); let hits = 0;
-              const iv = setInterval(() => {
-                an.getByteTimeDomainData(buf);
-                let sum = 0; for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; sum += v * v; }
-                hits = Math.sqrt(sum / buf.length) > 0.12 ? hits + 1 : Math.max(0, hits - 1);
-                if (hits >= 5) blow();
-              }, 60);
-              mic = { stream, ctx, iv };
-            }).catch(() => {});
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
+              return;
+            navigator.mediaDevices
+              .getUserMedia({
+                audio: { echoCancellation: false, noiseSuppression: false },
+              })
+              .then((stream) => {
+                if (state !== "lit") {
+                  stream.getTracks().forEach((t) => t.stop());
+                  return;
+                }
+                const ctx = new (
+                    window.AudioContext || window.webkitAudioContext
+                  )(),
+                  an = ctx.createAnalyser(),
+                  src = ctx.createMediaStreamSource(stream);
+                an.fftSize = 512;
+                src.connect(an);
+                const buf = new Uint8Array(an.fftSize);
+                let hits = 0;
+                const iv = setInterval(() => {
+                  an.getByteTimeDomainData(buf);
+                  let sum = 0;
+                  for (let i = 0; i < buf.length; i++) {
+                    const v = (buf[i] - 128) / 128;
+                    sum += v * v;
+                  }
+                  hits =
+                    Math.sqrt(sum / buf.length) > 0.12
+                      ? hits + 1
+                      : Math.max(0, hits - 1);
+                  if (hits >= 5) blow();
+                }, 60);
+                mic = { stream, ctx, iv };
+              })
+              .catch(() => {});
           } catch (_) {}
         }
         function light() {
@@ -7962,46 +8332,99 @@
           $("#pStage").classList.remove("tap");
           $("#pCap").textContent = "Lights down… 🌙";
           root.classList.add("dim");
-          sfx("giftOpen"); sfx("swell");
-          at(2200, () => { $("#pCap").textContent = "Make a wish… 🤍\nthen press the button to blow them out"; $("#pStage").classList.add("tap"); $("#pNext").textContent = "Blow 💨"; $("#pNext").classList.add("on"); });
+          sfx("giftOpen");
+          sfx("swell");
+          at(2200, () => {
+            $("#pCap").textContent =
+              "Make a wish… 🤍\nthen press the button to blow them out";
+            $("#pStage").classList.add("tap");
+            $("#pNext").textContent = "Blow 💨";
+            $("#pNext").classList.add("on");
+          });
         }
         function blow() {
           if (state !== "lit") return;
-          state = "out"; stopMic();
+          state = "out";
+          stopMic();
           $("#pNext").classList.remove("on");
           $("#pStage").classList.remove("tap");
-          root.classList.add("out"); sfx("cute"); sfx("boom");
+          root.classList.add("out");
+          sfx("cute");
+          sfx("boom");
           $("#pCap").textContent = "";
-          at(900, () => { root.classList.remove("dim"); sfx("swell"); }); // lights back ON
-          at(1500, () => { root.classList.add("neon"); sfx("launch"); sfx("fwSong"); burst(W * 0.12, H * 0.9, 55, -1.1); burst(W * 0.88, H * 0.9, 55, -2.04); });
-          at(2500, () => { $("#pName").classList.add("on"); sfx("chime", 4); burst(W / 2, H * 0.25, 40, -1.57); });
-          at(3700, () => { $("#pCap").textContent = F.caption; burst(W * 0.12, H * 0.9, 35, -1.1); burst(W * 0.88, H * 0.9, 35, -2.04); });
-          at(5400, () => { $("#pNext").textContent = "Next"; $("#pNext").classList.add("on"); state = "end"; });
+          at(900, () => {
+            root.classList.remove("dim");
+            sfx("swell");
+          }); // lights back ON
+          at(1500, () => {
+            root.classList.add("neon");
+            sfx("launch");
+            sfx("fwSong");
+            burst(W * 0.12, H * 0.9, 55, -1.1);
+            burst(W * 0.88, H * 0.9, 55, -2.04);
+          });
+          at(2500, () => {
+            $("#pName").classList.add("on");
+            sfx("chime", 4);
+            burst(W / 2, H * 0.25, 40, -1.57);
+          });
+          at(3700, () => {
+            $("#pCap").textContent = F.caption;
+            burst(W * 0.12, H * 0.9, 35, -1.1);
+            burst(W * 0.88, H * 0.9, 35, -2.04);
+          });
+          at(5400, () => {
+            $("#pNext").textContent = "Next";
+            $("#pNext").classList.add("on");
+            state = "end";
+          });
         }
         window.startFinale = function () {
           if (run) return;
-          run = true; ps = []; state = "unlit"; stopMic();
-          D = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight;
-          cv.width = W * D; cv.height = H * D;
+          run = true;
+          ps = [];
+          state = "unlit";
+          stopMic();
+          D = Math.min(devicePixelRatio || 1, 1.5);
+          W = innerWidth;
+          H = innerHeight;
+          cv.width = W * D;
+          cv.height = H * D;
           root.classList.remove("dim", "neon", "out");
-          $("#pName").classList.remove("on"); $("#pNext").classList.remove("on");
+          $("#pName").classList.remove("on");
+          $("#pNext").classList.remove("on");
           $("#pNext").textContent = "Light the candles 🕯️";
           const st = $("#pStage");
           st.innerHTML = cakeSvg();
-          st.onpointerdown = () => { if (state === "unlit") light(); else if (state === "lit") blow(); };
-          $("#pCap").textContent = "Time for the cake! 🎂\ntap to light the candles";
+          st.onpointerdown = () => {
+            if (state === "unlit") light();
+            else if (state === "lit") blow();
+          };
+          $("#pCap").textContent =
+            "Time for the cake! 🎂\ntap to light the candles";
           root.classList.add("on");
           sfx("giftOpen");
-          at(1200, () => { if (state === "unlit") $("#pNext").classList.add("on"); });
+          at(1200, () => {
+            if (state === "unlit") $("#pNext").classList.add("on");
+          });
         };
-        root.addEventListener("pointerdown", (e) => { if (run && state === "end" && !e.target.closest("button")) { burst(e.clientX, e.clientY, 24, -1.57); sfx("chime", (R() * 6) | 0); } });
+        root.addEventListener("pointerdown", (e) => {
+          if (run && state === "end" && !e.target.closest("button")) {
+            burst(e.clientX, e.clientY, 24, -1.57);
+            sfx("chime", (R() * 6) | 0);
+          }
+        });
         $("#pNext").onclick = () => {
           if (state === "unlit") return light();
           if (state === "lit") return blow();
           if (state !== "end") return;
           run = false;
-          cancelAnimationFrame(raf); raf = 0; ps = [];
-          timers.forEach(clearTimeout); timers = []; stopMic();
+          cancelAnimationFrame(raf);
+          raf = 0;
+          ps = [];
+          timers.forEach(clearTimeout);
+          timers = [];
+          stopMic();
           root.classList.remove("on");
           sfx("win");
           go(sc.indexOf($("#s7")));
